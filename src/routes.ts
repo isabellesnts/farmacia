@@ -1,0 +1,21 @@
+import { Router} from "express";
+import type { Request, Response} from "express";
+import ClienteController from "./controller/ClienteController.js";
+
+const router = Router(); // cria uma instância de Router
+
+router.get("/api", (req: Request, res: Response) => {
+    res.status(200).json({ mensagem: "Olá, seja bem-vindo!" });
+});
+
+/**
+ * Endpoints (rotas) para Clientes
+ */
+// Retorna a lista com todos os clientes
+router.get("/api/clientes", ClienteController.todos);
+// Cadastra um novo cliente
+router.post("/api/clientes", ClienteController.novo);
+// Retorna um cliente a partir do ID
+router.get("/api/clientes/:idCliente", ClienteController.cliente);
+
+export { router }; // Exporta o roteador
