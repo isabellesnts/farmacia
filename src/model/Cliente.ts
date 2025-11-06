@@ -1,7 +1,7 @@
 import type { ClienteDTO } from "../interface/ClienteDTO.js";
 import {DatabaseModel} from "./DataBaseModel.js";
 
-const database = new DatabaseModel(.pool;
+const database = new DatabaseModel().pool;
 
     class Cliente {
         private idCliente: number = 0;
@@ -106,8 +106,15 @@ const database = new DatabaseModel(.pool;
             // Executa a consulta no banco de dados e aguarda a resposta
             const respostaBD = await database.query(querySelectClientes);
 
+            interface ClienteDB {
+                id_cliente: number;
+                nome: string;
+                cpf: string;
+                telefone: string;
+            }
+
             // Percorre cada linha retornada pela consulta
-            respostaBD.rows.forEach((clienteBD) => {
+            respostaBD.rows.forEach((clienteBD: ClienteDB) => {
                 // Cria um novo objeto Cliente usando os dados da linha atual (nome, cpf, telefone)
                 const novoCliente: Cliente = new Cliente(
                     clienteBD.nome,
